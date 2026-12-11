@@ -80,9 +80,20 @@ body { font-family: 'Noto Sans KR', sans-serif; background: var(--cream); color:
 /* ─── TABS ─── */
 .tabs {
   background: var(--white); border-bottom: 2px solid var(--border);
-  display: flex; overflow-x: auto; position: sticky; top: 0; z-index: 100;
+  display: flex; overflow-x: auto;
+}
+.tabs-wrap {
+  position: sticky; top: 0; z-index: 100;
   box-shadow: 0 2px 8px rgba(0,0,0,.06);
 }
+.tabs-more {
+  position: absolute; top: 0; right: 0; bottom: 2px; width: 52px;
+  display: flex; align-items: center; justify-content: flex-end; padding-right: 8px;
+  background: linear-gradient(to right, rgba(255,255,255,0), var(--white) 65%);
+  color: var(--muted); font-size: 1.3rem; font-weight: 700; cursor: pointer;
+  border: none; transition: opacity .2s;
+}
+.tabs-more.hide { opacity: 0; pointer-events: none; }
 .tabs::-webkit-scrollbar { display: none; }
 .tab {
   padding: 13px 20px; font-size: .82rem; font-weight: 500; color: var(--muted);
@@ -479,7 +490,8 @@ body { font-family: 'Noto Sans KR', sans-serif; background: var(--cream); color:
 </header>
 
 <!-- TABS -->
-<nav class="tabs">
+<div class="tabs-wrap">
+<nav class="tabs" id="tabs-nav">
   <button class="tab on"  onclick="swTab('resp',this)">📊 응답 비율</button>
   <button class="tab"     onclick="swTab('rating',this)">🏫 교실수업</button>
   <button class="tab"     onclick="swTab('field',this)">🚶 현장실습</button>
@@ -487,6 +499,8 @@ body { font-family: 'Noto Sans KR', sans-serif; background: var(--cream); color:
   <button class="tab"     onclick="swTab('issue',this)">⚠️ 문제점 · 제언</button>
   <button class="tab"     onclick="swTab('settings',this)">⚙️ 설정</button>
 </nav>
+<button class="tabs-more" id="tabs-more" aria-label="다음 탭 보기" onclick="document.getElementById('tabs-nav').scrollBy({left:160,behavior:'smooth'})">›</button>
+</div>
 
 <div class="wrap">
 
