@@ -940,7 +940,15 @@ let CUR_COHORT = sessionStorage.getItem('dash_cohort') || '62기';   // 기본 6
 /* ═══════════════════════════════════════════════
    LOGIN
 ═══════════════════════════════════════════════ */
+// 임시: true 이면 비밀번호 화면 없이 바로 접속 (되돌리려면 false 로 변경)
+const SKIP_LOGIN = true;
 function checkLogin() {
+  if (SKIP_LOGIN) {
+    SESSION_PW = CORRECT_PW;
+    document.getElementById('login-screen').style.display = 'none';
+    syncData();
+    return;
+  }
   // URL 파라미터로도 비밀번호 전달 가능: ?pw=justee61
   const urlPw = new URLSearchParams(location.search).get('pw') || '';
   if (urlPw === CORRECT_PW) {
